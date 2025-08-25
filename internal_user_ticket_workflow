@@ -1,0 +1,22 @@
+// Internal User Ticket Workflow
+digraph {
+	dpi=300 rankdir=TB size="8.27,11.69!"
+	A [label="Ticket Created by User" color=lightblue shape=box style=filled]
+	B [label="Visible in Main Table" color=lightyellow shape=box style=filled]
+	C [label="Assigned to Support" color=lightgreen shape=box style=filled]
+	D [label="Visible in Kanban" color=orange shape=box style=filled]
+	E [label="Work Scheduled / Gantt" color=lightpink shape=box style=filled]
+	F [label="Resolved / Closed" color=lightgrey shape=box style=filled]
+	G [label="Notifications / Updates" color=lightcyan shape=note style=filled]
+	A -> B [label="Ticket appears in Main Table"]
+	B -> C [label="Assigned to agent"]
+	C -> D [label="Status reflected in Kanban"]
+	C -> E [label="Tasks scheduled in Gantt"]
+	D -> F [label="Ticket resolved / moved to Done"]
+	E -> F [label="Task completed in Gantt updates status"]
+	F -> A [label="Feedback / follow-up" style=dotted]
+	A -> G [style=dashed]
+	B -> G [style=dashed]
+	C -> G [style=dashed]
+	F -> G [style=dashed]
+}

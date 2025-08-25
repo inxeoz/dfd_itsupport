@@ -1,0 +1,27 @@
+// monday.com IT Support Workflow
+digraph {
+	dpi=300 rankdir=TB size="8.27,11.69!"
+	A [label="Ticket Submission" color=lightblue shape=box style=filled]
+	B [label="Ticket Triage" color=lightgoldenrod shape=diamond style=filled]
+	C1 [label="Assign to Level 1 Support" color=lightgreen shape=box style=filled]
+	C2 [label="Assign to Level 2 Support" color=lightgreen shape=box style=filled]
+	D [label="Issue Resolution" color=lightpink shape=box style=filled]
+	E [label="Testing & Verification" color=lightyellow shape=box style=filled]
+	F [label="Closure & Feedback" color=lightgrey shape=box style=filled]
+	G [label=Escalation color=orange shape=diamond style=filled]
+	H [label="Notify User / Automation" color=lightcyan shape=note style=filled]
+	A -> B [label="New ticket submitted"]
+	B -> C1 [label="Low priority"]
+	B -> C2 [label="High priority / Complex"]
+	C1 -> D
+	C2 -> D
+	D -> E
+	E -> F
+	D -> G [label="Issue unresolved" style=dashed]
+	G -> C2 [label="Escalate to Level 2"]
+	F -> A [label="Feedback loops back" style=dotted]
+	C1 -> H [style=dashed]
+	C2 -> H [style=dashed]
+	D -> H [style=dashed]
+	F -> H [style=dashed]
+}
